@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <meta name="theme-color" content="#00ff66">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON SNAKE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
+<body>
+
+    <div class="background-glow"></div>
+
+    <button id="fullscreenBtn" class="fullscreen-btn">
+        ⛶ FULL SCREEN
+    </button>
+
+    <main class="game-container">
+
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <div>
+                    <h1>NEON SNAKE</h1>
+                    <p>ARCADE EXPERIENCE</p>
+                </div>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </header>
+
+        <section class="game-layout">
+
+            <div class="side-panel">
+                <div class="panel-card">
+                    <span class="panel-label">YOUR SCORE</span>
+                    <div id="score" class="score-number">0</div>
+                    <span class="panel-description">CURRENT RUN</span>
+                </div>
+
+                <div class="panel-card">
+                    <span class="panel-label">BEST SCORE</span>
+                    <div id="best" class="best-number">0</div>
+                    <span class="panel-description">PERSONAL RECORD</span>
+                </div>
+
+                <div class="controls-card">
+                    <h3>CONTROLS</h3>
+
+                    <div class="key-row">
+                        <span class="key">W</span>
+                        <span class="key">↑</span>
+                    </div>
+
+                    <div class="key-row">
+                        <span class="key">A</span>
+                        <span class="key">S</span>
+                        <span class="key">D</span>
+                    </div>
+
+                    <p>Use WASD or arrow keys</p>
+                </div>
+            </div>
+
+            <div class="board-container">
+
+                <div class="board-top">
+                    <span>GAME FIELD</span>
+                    <span class="live-label">● LIVE</span>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="game" width="800" height="800"></canvas>
+
+                    <div id="overlay" class="overlay">
+                        <div class="overlay-content">
+                            <div class="overlay-icon">🐍</div>
+                            <h2 id="overlayTitle">READY?</h2>
+                            <p id="overlayText">
+                                Нажми «Играть», чтобы начать
+                            </p>
+                            <button id="startBtn" class="start-btn">
+                                ИГРАТЬ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="board-bottom">
+                    <span>NEON ENGINE v2.0</span>
+                    <span>20 × 20 GRID</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <span>NEON SNAKE © 2026</span>
+            <span>BUILT FOR GAMERS</span>
+        </footer>
+
+        <button id="restartBtn" class="restart-btn">
+            ↻ RESTART GAME
+        </button>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
